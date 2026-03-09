@@ -1,0 +1,1201 @@
+[
+    {
+        "id": "b7f31f978cb174ec",
+        "type": "tab",
+        "label": "DIOTA Assignment",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "d010d8a9e888a63f",
+        "type": "mqtt out",
+        "z": "b7f31f978cb174ec",
+        "name": "output for actuators",
+        "topic": "assignment/actuators/water-pump",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "c1138df669e81bd1",
+        "x": 1870,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "e05b6ad17ddffc45",
+        "type": "comment",
+        "z": "b7f31f978cb174ec",
+        "name": "MQTT input (Start)",
+        "info": "",
+        "x": 130,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "49c0b98a5998f011",
+        "type": "comment",
+        "z": "b7f31f978cb174ec",
+        "name": "MQTT output ",
+        "info": "",
+        "x": 1850,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "f253987841a2236a",
+        "type": "debug",
+        "z": "b7f31f978cb174ec",
+        "d": true,
+        "name": "test output",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1850,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "94078f97b507edd8",
+        "type": "influxdb out",
+        "z": "b7f31f978cb174ec",
+        "influxdb": "c57b651dab370284",
+        "name": "Save sensor data",
+        "measurement": "sensor_data",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "organisation",
+        "bucket": "bucket",
+        "x": 1250,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "b85c0a5f4c1838b7",
+        "type": "remote-access",
+        "z": "b7f31f978cb174ec",
+        "confignode": "31d38ee15bdc0cd9",
+        "name": "Node Red Remote App",
+        "verbose": 0,
+        "x": 1600,
+        "y": 420,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "e267238b46e7b700",
+        "type": "ui_button",
+        "z": "b7f31f978cb174ec",
+        "d": true,
+        "name": "Water Pump",
+        "group": "22d1d0fd2b399333",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Water Pump Button",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 1570,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "403321d6d51e68f2",
+        "type": "ui_text",
+        "z": "b7f31f978cb174ec",
+        "group": "4e24f72f1c01033d",
+        "order": 2,
+        "width": 7,
+        "height": 3,
+        "name": "Plant Notification",
+        "label": "Plant Notificaiton",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1210,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "81b12d173665923f",
+        "type": "ui_gauge",
+        "z": "b7f31f978cb174ec",
+        "name": "Soil Moisture",
+        "group": "4e24f72f1c01033d",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Soil Moisture",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "4095",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1210,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "723000145d647260",
+        "type": "comment",
+        "z": "b7f31f978cb174ec",
+        "name": "Showcase Real-Time values",
+        "info": "",
+        "x": 940,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "ae591ed9144fb860",
+        "type": "ui_gauge",
+        "z": "b7f31f978cb174ec",
+        "name": "Light",
+        "group": "4e24f72f1c01033d",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Light",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1190,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "fa7ea008735c8577",
+        "type": "ui_gauge",
+        "z": "b7f31f978cb174ec",
+        "name": "Temperature",
+        "group": "4e24f72f1c01033d",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Temperature",
+        "label": "C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "50",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1210,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "5d6f4441fbae5f00",
+        "type": "ui_gauge",
+        "z": "b7f31f978cb174ec",
+        "name": "Humidity",
+        "group": "4e24f72f1c01033d",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Humidity",
+        "label": "%",
+        "format": "{{value}}",
+        "min": "0",
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1200,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "ed848b3df16debf0",
+        "type": "ui_gauge",
+        "z": "b7f31f978cb174ec",
+        "name": "PH",
+        "group": "4e24f72f1c01033d",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "PH",
+        "label": "scale",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "14",
+        "colors": [
+            "#ff0000",
+            "#00e60f",
+            "#8a0094"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1190,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "27a8ba4abfe8fdc4",
+        "type": "json",
+        "z": "b7f31f978cb174ec",
+        "name": "Parse JSON",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 350,
+        "y": 180,
+        "wires": [
+            [
+                "0773766eb4be3764",
+                "6634e7f4bdbb1f88",
+                "2a8dd43e5784e8fb",
+                "2ddf105acb8a5dc9",
+                "b50c45c0cc9d127f"
+            ]
+        ]
+    },
+    {
+        "id": "b50c45c0cc9d127f",
+        "type": "function",
+        "z": "b7f31f978cb174ec",
+        "name": "split to 8 outputs",
+        "func": "// Parse JSON string into an object (if not already parsed)\nlet data = msg.payload;\nif (typeof data === \"string\") {\n  data = JSON.parse(data);\n}\n\n// Create separate messages for each gauge\nlet soil_moisture = { payload: data.soil_moisture };\nlet light = { payload: data.light };\nlet temperature = { payload: data.temperature };\nlet humidity = { payload: data.humidity };\nlet nitrogen = { payload: data.nitrogen };\nlet phosphorus = { payload: data.phosphorus };\nlet potassium = { payload: data.potassium };\nlet ph = { payload: data.ph };\n\n// Return an array of outputs (8 total)\nreturn [soil_moisture, light, temperature, humidity, nitrogen, phosphorus, potassium, ph];\n",
+        "outputs": 8,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 440,
+        "wires": [
+            [
+                "81b12d173665923f"
+            ],
+            [
+                "ae591ed9144fb860"
+            ],
+            [
+                "fa7ea008735c8577"
+            ],
+            [
+                "5d6f4441fbae5f00"
+            ],
+            [
+                "80a96675ef3e01ce"
+            ],
+            [
+                "5474158bc743d9f3"
+            ],
+            [
+                "71b5cae8485b12a5"
+            ],
+            [
+                "ed848b3df16debf0"
+            ]
+        ]
+    },
+    {
+        "id": "80a96675ef3e01ce",
+        "type": "ui_gauge",
+        "z": "b7f31f978cb174ec",
+        "name": "",
+        "group": "4e24f72f1c01033d",
+        "order": 11,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Nitrogen",
+        "label": "mg/kg",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#ca3838",
+            "#e6e600",
+            "#00b500"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1200,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "5474158bc743d9f3",
+        "type": "ui_gauge",
+        "z": "b7f31f978cb174ec",
+        "name": "",
+        "group": "4e24f72f1c01033d",
+        "order": 13,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Phosphorus",
+        "label": "mg/kg",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#ca4141",
+            "#e6e600",
+            "#02b505"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1210,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "71b5cae8485b12a5",
+        "type": "ui_gauge",
+        "z": "b7f31f978cb174ec",
+        "name": "",
+        "group": "4e24f72f1c01033d",
+        "order": 12,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Potassium",
+        "label": "mg/kg",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#ca4141",
+            "#e6e600",
+            "#00b500"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1210,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "2ddf105acb8a5dc9",
+        "type": "debug",
+        "z": "b7f31f978cb174ec",
+        "name": "mqtt payload",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 350,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "a9622382c0f91bde",
+        "type": "debug",
+        "z": "b7f31f978cb174ec",
+        "name": "debug 12",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1180,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "0773766eb4be3764",
+        "type": "function",
+        "z": "b7f31f978cb174ec",
+        "name": "convert JSON to save in DB",
+        "func": "let data = msg.payload;\n\nif (typeof data === 'string') {\n    try { \n        data = JSON.parse(data);\n    } catch (e) {\n        node.error('Invalid JSON from MQTT: ' + msg.payload);\n        return null; \n    }\n}\n\n// Map JSON value to their fields\nconst fields = {\n    soil_moisture: toNum(data.soil_moisture),\n    light_intensity: toNum(data.light),\n    temperature: toNum(data.temperature),\n    nitrogen: toNum(data.nitrogen),\n    phosphorus: toNum(data.phosphorus),\n    potassium: toNum(data.potassium),\n    humidity: toNum(data.humidity),\n    ph: toNum(data.ph)\n};\n\nfunction toNum(x) {\n    if (x === null || x === undefined) return 0;\n    if (typeof x === 'string') {\n        const s = x.trim();\n        if (s === '' || s.toLowerCase() === 'null') return 0;\n        const n = Number(s);\n        return Number.isFinite(n) ? n : 0;\n    }\n    return Number.isFinite(x) ? Number(x) : 0;\n}\n\n//msg.measurement = 'sensor_data';\n//msg.tags = {\n//    location: 'Urban Project',\n//    device_id: ''\n//};\nmsg.payload = fields;\n//msg.timestamp = Date.now();\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 80,
+        "wires": [
+            [
+                "94078f97b507edd8"
+            ]
+        ]
+    },
+    {
+        "id": "654395832d60d5a5",
+        "type": "inject",
+        "z": "b7f31f978cb174ec",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"soil_moisture\":2821,\"light\":44,\"temperature\":34.2,\"humidity\":82,\"nitrogen\":9,\"phosphorus\":68,\"potassium\":60,\"ph\":3}",
+        "payloadType": "json",
+        "x": 390,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "74c6084c4c353f43",
+        "type": "change",
+        "z": "b7f31f978cb174ec",
+        "d": true,
+        "name": "formatting temp sensor value",
+        "rules": [
+            {
+                "t": "set",
+                "p": "tags.location",
+                "pt": "msg",
+                "to": "Urban Garden Project",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "tags.device_id",
+                "pt": "msg",
+                "to": "ESP32",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "fields.soil_moisture",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "fields.temperature",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "fields.nitrogen",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "fields.phosphorus",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "fields.potassium",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "fields.light_intensity",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "fields.humidity",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "fields.ph",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "$append(tags,fields)",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 620,
+        "y": 40,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f6f29d77af249489",
+        "type": "remote-notification",
+        "z": "b7f31f978cb174ec",
+        "confignode": "31d38ee15bdc0cd9",
+        "name": "Critical alerts",
+        "notificationTitle": "Critical Status!",
+        "notificationTitleType": "str",
+        "notificationBody": "payload",
+        "notificationBodyType": "msg",
+        "notificationSound": "chime",
+        "notificationSoundComputed": "payload.sound",
+        "notificationSoundComputedType": "msg",
+        "output": 1,
+        "x": 1190,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "26cc78d9f8eb514d",
+        "type": "ui_text",
+        "z": "b7f31f978cb174ec",
+        "group": "4e24f72f1c01033d",
+        "order": 10,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Additional Information",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1400,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "6cc6132d0c9afc40",
+        "type": "ui_switch",
+        "z": "b7f31f978cb174ec",
+        "name": "",
+        "label": "Water Pump Switch",
+        "tooltip": "",
+        "group": "22d1d0fd2b399333",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 1590,
+        "y": 200,
+        "wires": [
+            [
+                "d010d8a9e888a63f"
+            ]
+        ]
+    },
+    {
+        "id": "17c624793b76fc07",
+        "type": "comment",
+        "z": "b7f31f978cb174ec",
+        "name": "Remote RED",
+        "info": "",
+        "x": 1570,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "6634e7f4bdbb1f88",
+        "type": "function",
+        "z": "b7f31f978cb174ec",
+        "name": "Instant notification functionality",
+        "func": "let data = JSON.parse(msg.payload);\nlet advice = [];\n\n// Soil moisture check\nif (data.soil_moisture >= 3000) {\n    advice.push(\"Soil is too dry > Water the plant | \");\n} else if (data.soil_moisture < 1750) {\n   advice.push(\"Soil too wet > Reduce watering | \");\n}\n\n// Light check\nif (data.light > 85) {\n    advice.push(\"Too much sunlight > Move to shade | \");\n} else if (data.light < 10) {\n    advice.push(\"Too dark > Provide more light | \");\n}\n\n// Temperature check\nif (data.temperature > 35) {\n    advice.push(\"Temperature too high > Move plant to a cooler spot | \");\n} else if (data.temperature < 15) {\n    advice.push(\"Too cold > Move plant to warmer area | \");\n}\n\n// Humidity check\nif (data.humidity > 75) {\n    advice.push(\"High risk of fungal disease > Ensure ventilation | \");\n} else if (data.humidity < 30) {\n    advice.push(\"Too dry > Mist the plant or increase humidity | \");\n}\n\n// pH check\nif (data.ph > 7.5) {\n    advice.push(\"pH too high > Add soil acidifier | \");\n} else if (data.ph < 5.5) {\n    advice.push(\"pH too low > Add lime to balance pH | \");\n}\n\n// NPK Check\nif (data.nitrogen < 20) {\n    advice.push(\"Low Nitrogen > Add nitrogen fertilizer | \");\n}\nif (data.phosphorus < 15){\n    advice.push(\"Low Phosphorus > Add phosphorus fertilizer | \");\n} \nif (data.potassium < 15){\n    advice.push(\"Low Potassium > Add potassium fertilizer | \");\n} \n\n// Optimal condition if no advice\nif (advice.length === 0) {\n    advice.push(\"Plant conditions are optimal.\");\n}\n\n// Send collected advice\nmsg.payload = advice.join(\"\\n\");\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 950,
+        "y": 280,
+        "wires": [
+            [
+                "a9622382c0f91bde",
+                "403321d6d51e68f2"
+            ]
+        ]
+    },
+    {
+        "id": "2a8dd43e5784e8fb",
+        "type": "function",
+        "z": "b7f31f978cb174ec",
+        "name": "Check for critical status",
+        "func": "let critical = false;\nlet data = JSON.parse(msg.payload);\nlet message = \"\";\n\n// Soil moisture critical condition\nif (data.soil_moisture > 3000) {\n    critical = true;\n    message = \"Plant is very dry!. Water the plant NOW!\";\n} else if (data.soil_moisture < 1000){\n    critical = true;\n    message = \"Plant is FLOODING!\";\n}\n\n// Temperature critical condition\nif (data.temperature > 40) {\n    critical = true;\n    message = \"Plant is too HOT!\";\n}\n\nif (critical) {\n    let now = Date.now();\n    let lastSent = context.get(\"lastSent\") || 0;\n    let cooldown = 3 * 60 * 1000; // 3 minutes\n\n    if (now - lastSent > cooldown) {\n        context.set(\"lastSent\", now);\n\n        // send notification\n        msg.payload = message;\n        return msg;\n    } else {\n        return null;\n    }\n} else {\n    return null;\n}\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 930,
+        "y": 180,
+        "wires": [
+            [
+                "f6f29d77af249489"
+            ]
+        ]
+    },
+    {
+        "id": "24e02ba13e9906d5",
+        "type": "inject",
+        "z": "b7f31f978cb174ec",
+        "d": true,
+        "name": "5 mins interval",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "300",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 120,
+        "y": 460,
+        "wires": [
+            [
+                "3cbd3ca8862da9bd"
+            ]
+        ]
+    },
+    {
+        "id": "3cbd3ca8862da9bd",
+        "type": "influxdb in",
+        "z": "b7f31f978cb174ec",
+        "d": true,
+        "influxdb": "c57b651dab370284",
+        "name": "Get Sensor Data",
+        "query": "SELECT mean(soil_moisture) AS soil_moisture, mean(humidity) AS humidity, mean(temperature) AS temperature, mean(light_intensity) AS light FROM sensor_data WHERE time > now() - 1h GROUP BY time(10m)",
+        "rawOutput": false,
+        "precision": "",
+        "retentionPolicy": "",
+        "org": "",
+        "x": 160,
+        "y": 520,
+        "wires": [
+            [
+                "2b64ef96f0ede649"
+            ]
+        ]
+    },
+    {
+        "id": "2b64ef96f0ede649",
+        "type": "function",
+        "z": "b7f31f978cb174ec",
+        "d": true,
+        "name": "Watering Schedule/Notification Logic",
+        "func": "let data = msg.payload;\nlet advice = \"Conditions are good. No watering needed.\";\n\n// Default thresholds (tune to your crop type)\nlet moisture = data[0]?.soil_moisture || 0;\nlet humidity = data[0]?.humidity || 0;\nlet temp = data[0]?.temperature || 0;\nlet light = data[0]?.light || 0;\n\nif (moisture > 2000 && temp > 28 && light > 500) {\n    advice = \"Soil is too dry and it’s hot. Water the plants now.\";\n} else if (moisture < 40 && humidity < 40) {\n    advice = \"Low soil moisture and low humidity. Consider watering.\";\n} else if (moisture > 70) {\n    advice = \"Soil moisture is high. Avoid watering to prevent root rot.\";\n}\n\nmsg.payload = {\n    soil_moisture: moisture,\n    humidity: humidity,\n    temperature: temp,\n    light: light,\n    watering_advice: advice\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 520,
+        "wires": [
+            [
+                "1560b22393ba0cde",
+                "3a12fc736351fca4"
+            ]
+        ]
+    },
+    {
+        "id": "1560b22393ba0cde",
+        "type": "ui_text",
+        "z": "b7f31f978cb174ec",
+        "d": true,
+        "group": "4e24f72f1c01033d",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Watering Notification",
+        "format": "{{msg.payload.watering_advice}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 760,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "23f45ed259c63531",
+        "type": "comment",
+        "z": "b7f31f978cb174ec",
+        "d": true,
+        "name": "Water scheduling/advice function",
+        "info": "",
+        "x": 150,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "2a66e5242253ea6a",
+        "type": "comment",
+        "z": "b7f31f978cb174ec",
+        "name": "Send Notification for Critical Conditions",
+        "info": "",
+        "x": 970,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "a20ff8ac8d22c4cd",
+        "type": "comment",
+        "z": "b7f31f978cb174ec",
+        "name": "Save value into InfluxDB",
+        "info": "",
+        "x": 930,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "eec7edbcf6799d04",
+        "type": "comment",
+        "z": "b7f31f978cb174ec",
+        "name": "Provide appropriate notification and advice",
+        "info": "",
+        "x": 980,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "352f233160f1345e",
+        "type": "inject",
+        "z": "b7f31f978cb174ec",
+        "name": "10min interval",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "600",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 120,
+        "y": 720,
+        "wires": [
+            [
+                "function1"
+            ]
+        ]
+    },
+    {
+        "id": "3f22d899c1024a7f",
+        "type": "comment",
+        "z": "b7f31f978cb174ec",
+        "name": "Estimated Power Consumption",
+        "info": "",
+        "x": 150,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "function1",
+        "type": "function",
+        "z": "b7f31f978cb174ec",
+        "name": "Power Consuimption Estimation",
+        "func": "// Voltage estimation\nconst V_esp = 3.3;\nconst V_pump = 5;\n\n// Current draws (estimates)\nconst I_esp32 = 0.08;   // ESP32 ~80mA\nconst I_soil = 0.035;   // Soil moisture ~35mA\nconst I_dht11 = 0.005;  // DHT11 ~5mA\nconst I_ldr = 0.001;    // LDR ~1mA\nconst I_npk = 0.04;     // NPK RS485 ~40mA\nconst I_pump = 0.15;    // Pump ~150mA\n\n// Power consumption in Watts (P = V * I)\nlet P_esp32 = V_esp * I_esp32;\nlet P_soil = V_esp * I_soil;\nlet P_dht11 = V_esp * I_dht11;\nlet P_ldr = V_esp * I_ldr;\nlet P_npk = V_esp * I_npk;\nlet P_pump = V_pump * I_pump;\n\n// Total power (Watts)\nlet P_total = P_esp32 + P_soil + P_dht11 + P_ldr + P_npk + P_pump;\n\n// Estimate energy usage per hour (Wh)\nlet E_hour = P_total;\nlet E_day = E_hour * 24;\n\n// Convert to kWh\nlet kWh_day = E_day / 1000;\n\n// Carbon footprint estimation\nlet CO2_day = kWh_day * 0.758;     // kg CO2/day\n\nmsg.payload = {\n    \"power\": P_total,\n    \"energy_day\": E_day,\n    \"co2_day\": CO2_day\n};\n\nreturn [msg, msg, msg];",
+        "outputs": 3,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 720,
+        "wires": [
+            [
+                "gauge1"
+            ],
+            [
+                "gauge2"
+            ],
+            [
+                "gauge3"
+            ]
+        ]
+    },
+    {
+        "id": "gauge1",
+        "type": "ui_gauge",
+        "z": "b7f31f978cb174ec",
+        "name": "",
+        "group": "50ecea920458e488",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Estimated Average Power (W)",
+        "label": "W",
+        "format": "{{msg.payload.power | number:2}}",
+        "min": 0,
+        "max": 5,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 710,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "gauge2",
+        "type": "ui_gauge",
+        "z": "b7f31f978cb174ec",
+        "name": "",
+        "group": "50ecea920458e488",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Estimated Energy (Wh/day)",
+        "label": "Wh",
+        "format": "{{msg.payload.energy_day | number:1}}",
+        "min": 0,
+        "max": 200,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 700,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "gauge3",
+        "type": "ui_gauge",
+        "z": "b7f31f978cb174ec",
+        "name": "",
+        "group": "50ecea920458e488",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Estimated CO2 (kg/day)",
+        "label": "kg",
+        "format": "{{msg.payload.co2_day | number:3}}",
+        "min": 0,
+        "max": 1,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 690,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "b2b07e876e89c618",
+        "type": "ui_text",
+        "z": "b7f31f978cb174ec",
+        "group": "50ecea920458e488",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Estimated Power Consumptions",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 710,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "3a12fc736351fca4",
+        "type": "debug",
+        "z": "b7f31f978cb174ec",
+        "d": true,
+        "name": "debug 13",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 740,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "67e0b41b217c7d30",
+        "type": "mqtt in",
+        "z": "b7f31f978cb174ec",
+        "name": "all sensor data",
+        "topic": "assignment/sensors-data",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "c1138df669e81bd1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 180,
+        "wires": [
+            [
+                "27a8ba4abfe8fdc4"
+            ]
+        ]
+    },
+    {
+        "id": "4aab28e18dd57828",
+        "type": "ui_spacer",
+        "z": "b7f31f978cb174ec",
+        "name": "spacer",
+        "group": "4e24f72f1c01033d",
+        "order": 3,
+        "width": 7,
+        "height": 1
+    },
+    {
+        "id": "8d4a3b4de378ee16",
+        "type": "ui_spacer",
+        "z": "b7f31f978cb174ec",
+        "name": "spacer",
+        "group": "4e24f72f1c01033d",
+        "order": 9,
+        "width": 7,
+        "height": 1
+    },
+    {
+        "id": "c1138df669e81bd1",
+        "type": "mqtt-broker",
+        "z": "b7f31f978cb174ec",
+        "name": "DIOTA Assignment MQTT Broker",
+        "broker": "x5210b15.ala.dedicated.aws.emqxcloud.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "c57b651dab370284",
+        "type": "influxdb",
+        "hostname": "127.0.0.1",
+        "port": 8086,
+        "protocol": "http",
+        "database": "diota_assignment_sensor",
+        "name": "sensor data",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "1.x",
+        "url": "http://localhost:8086",
+        "timeout": 10,
+        "rejectUnauthorized": true
+    },
+    {
+        "id": "31d38ee15bdc0cd9",
+        "type": "remote-config",
+        "name": "Assignment Node Red UI",
+        "host": "localhost",
+        "protocol": "http",
+        "port": "1880",
+        "baseurl": "/ui",
+        "instancehash": "ex4w9srp22mljbqbe5kvs9ym398osdxj3zcs14zviughs6jpqb6cki5n84xhzhs8",
+        "server": "nodered05.remote-red.com",
+        "region": "sg"
+    },
+    {
+        "id": "22d1d0fd2b399333",
+        "type": "ui_group",
+        "name": "Actuators",
+        "tab": "8999a86f3625c1c0",
+        "order": 2,
+        "disp": true,
+        "width": 7,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "4e24f72f1c01033d",
+        "type": "ui_group",
+        "name": "Sensors",
+        "tab": "8999a86f3625c1c0",
+        "order": 1,
+        "disp": true,
+        "width": 7,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "50ecea920458e488",
+        "type": "ui_group",
+        "name": "Notification",
+        "tab": "8999a86f3625c1c0",
+        "order": 3,
+        "disp": true,
+        "width": 7,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "8999a86f3625c1c0",
+        "type": "ui_tab",
+        "name": "DIOTA Assignment",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    }
+]
